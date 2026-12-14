@@ -794,27 +794,28 @@ public class VideoLoader(
 
     private void OnSongsLoaded(Loader _, ConcurrentDictionary<string, BeatmapLevel> __)
     {
-        Task.Run(async () =>
+        // Resolve the models here, on the main thread (SongCore raises this event there). Zenject's
+        // container isn't thread-safe; resolving from the Task.Run thread corrupted its internal pools
+        // ("Attempted to despawn element twice").
+        try
         {
-            try
+            var beatmapLevels = BeatmapLevelsModel;
+            if (beatmapLevels == null)
             {
-                // Verify BeatmapLevelsModel is available before proceeding
-                var beatmapLevels = BeatmapLevelsModel;
-                if (beatmapLevels == null)
-                {
-                    _loggingService.Warn("BeatmapLevelsModel not available yet, skipping migration");
-                    return;
-                }
-            }
-            catch (Exception e)
-            {
-                _loggingService.Warn("Failed to access BeatmapLevelsModel during migration startup:");
-                _loggingService.Warn(e);
+                _loggingService.Warn("BeatmapLevelsModel not available yet, skipping migration");
                 return;
             }
 
-            await MigrateOSTVideosSequentialAsync();
-        });
+            var entitlements = BeatmapLevelsEntitlementModel;
+        }
+        catch (Exception e)
+        {
+            _loggingService.Warn("Failed to access BeatmapLevelsModel during migration startup:");
+            _loggingService.Warn(e);
+            return;
+        }
+
+        Task.Run(MigrateOSTVideosSequentialAsync);
     }
 
     public void Initialize()
