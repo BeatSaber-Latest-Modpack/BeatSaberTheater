@@ -422,6 +422,9 @@ public class PlaybackManager : MonoBehaviour
         _lastKnownAudioSourceTime = 0;
         if (_activeAudioSource == null) _loggingService.Debug("Active AudioSource null in SongPreviewPlayer update");
 
+        // The menu music can start before the menu has finished loading, which is when the video player is created
+        if (_videoPlayer == null) return;
+
         if (IsPreviewPlaying)
         {
             if (isDefault)
