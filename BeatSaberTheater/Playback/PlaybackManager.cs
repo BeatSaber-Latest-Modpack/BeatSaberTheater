@@ -157,7 +157,7 @@ public class PlaybackManager : MonoBehaviour
 
     public void FrameReady(VideoPlayer videoPlayer, long frame)
     {
-        if (_activeAudioSource == null || _videoConfig == null) return;
+        if (_activeAudioSource == null || _activeAudioSource.clip == null || _videoConfig == null) return;
 
         var audioSourceTime = _activeAudioSource.time;
 
