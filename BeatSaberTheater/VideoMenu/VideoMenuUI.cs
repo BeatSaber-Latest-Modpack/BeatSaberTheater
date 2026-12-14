@@ -166,6 +166,13 @@ public class VideoMenuUI : IInitializable, IDisposable
     public void Dispose()
     {
         _gameplaySetup.RemoveTab("Theater");
+        Events.LevelSelected -= OnLevelSelected;
+        Events.DifficultySelected -= OnDifficultySelected;
+        _searchService.SearchProgress -= SearchProgress;
+        _searchService.SearchFinished -= SearchFinished;
+        _downloadService.DownloadProgress -= OnDownloadProgress;
+        _downloadService.DownloadFinished -= OnDownloadFinished;
+        VideoLoader.ConfigChanged -= OnConfigChanged;
     }
 
     public void CreateStatusListener()

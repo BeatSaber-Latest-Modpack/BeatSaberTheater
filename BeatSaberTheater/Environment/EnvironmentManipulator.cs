@@ -16,7 +16,7 @@ using Scene = BeatSaberTheater.Util.Scene;
 
 namespace BeatSaberTheater.Environment;
 
-public class EnvironmentManipulator : IInitializable
+public class EnvironmentManipulator : IInitializable, System.IDisposable
 {
     private const float CLONED_OBJECT_Z_OFFSET = 200f;
     private const string CLONED_OBJECT_NAME_SUFFIX = " (TheaterClone)";
@@ -95,6 +95,14 @@ public class EnvironmentManipulator : IInitializable
     public void Initialize()
     {
         SceneManager.activeSceneChanged += SceneChanged;
+    }
+
+    public void Dispose()
+    {
+        // The playback manager is kept alive across scene changes, so it has to be destroyed explicitly when the
+        // app context is torn down (e.g. soft restart). Otherwise a stale copy stays subscribed to game events.
+        SceneManager.activeSceneChanged -= SceneChanged;
+        if (_playbackManager != null) Object.Destroy(_playbackManager.gameObject);
     }
 
     public void Disable()
