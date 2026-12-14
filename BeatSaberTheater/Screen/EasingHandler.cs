@@ -55,6 +55,15 @@ public class EasingHandler : IInitializable
 
     private void StartEasingCoroutine(EasingDirection easingDirection, float duration)
     {
+        // The starter may have been destroyed (e.g. after a context rebuild); nothing can be animated then
+        if (_coroutineStarter == null || !_coroutineStarter.isActiveAndEnabled)
+        {
+            _easingValue = easingDirection == EasingDirection.EaseIn ? 1f : 0f;
+            EasingUpdate?.Invoke(_easingValue);
+            IsFading = false;
+            return;
+        }
+
         if (_easingCoroutine != null) _coroutineStarter.StopCoroutine(_easingCoroutine);
 
         IsFading = true;
