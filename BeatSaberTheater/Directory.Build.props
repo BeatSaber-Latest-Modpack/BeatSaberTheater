@@ -20,7 +20,7 @@
     <ItemGroup>
         <DependsOn Include="BSIPA" Version="^4.3.0"/>
         <DependsOn Include="SongCore" Version="^3.15.0"/>
-        <!--        <DependsOn Include="BS_Utils" Version="^1.14.0"/>-->
+        <DependsOn Include="BS Utils" Version="^1.14.0"/>
         <DependsOn Include="SiraUtil" Version="^3.1.0"/>
         <DependsOn Include="BeatSaberPlaylistsLib" Version="^1.7.0"/>
         <!--        <DependsOn Include="FFmpeg" Version="^4.3.0"/>-->
