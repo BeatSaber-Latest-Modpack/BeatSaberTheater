@@ -359,7 +359,7 @@ public class PlaybackManager : MonoBehaviour
         SceneChanged();
     }
 
-    private void OnMenuSceneLoadedFresh(ScenesTransitionSetupDataSO? scenesTransition)
+    private void OnMenuSceneLoadedFresh(ScenesTransitionSetupData? scenesTransition)
     {
         _songPreviewPlayer = Resources.FindObjectsOfTypeAll<SongPreviewPlayer>().LastOrDefault();
         _videoPlayer = _videoPlayerFactory.Create(gameObject);

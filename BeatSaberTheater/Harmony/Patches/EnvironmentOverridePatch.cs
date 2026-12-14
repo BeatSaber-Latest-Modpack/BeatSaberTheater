@@ -17,8 +17,8 @@ internal static class StandardLevelScenesTransitionSetupDataSOInit
 
     private static MethodInfo TargetMethod()
     {
-        return AccessTools.FirstMethod(typeof(StandardLevelScenesTransitionSetupDataSO),
-            m => m.Name == nameof(StandardLevelScenesTransitionSetupDataSO.Init));
+        return AccessTools.FirstMethod(typeof(StandardLevelScenesTransitionSetupData),
+            m => m.Name == nameof(StandardLevelScenesTransitionSetupData.Init));
     }
 
     [UsedImplicitly]
@@ -36,8 +36,8 @@ internal static class MissionLevelScenesTransitionSetupDataSOInit
 {
     private static MethodInfo TargetMethod()
     {
-        return AccessTools.FirstMethod(typeof(MissionLevelScenesTransitionSetupDataSO),
-            m => m.Name == nameof(MissionLevelScenesTransitionSetupDataSO.Init));
+        return AccessTools.FirstMethod(typeof(MissionLevelScenesTransitionSetupData),
+            m => m.Name == nameof(MissionLevelScenesTransitionSetupData.Init));
     }
 
     [UsedImplicitly]

@@ -206,7 +206,7 @@ internal class PlaybackManagerPatchEventMapper : IInitializable, IDisposable
             };
 
             var environmentName =
-                beatmapLevel.GetEnvironmentName(beatmapKey.beatmapCharacteristic, beatmapKey.difficulty);
+                beatmapLevel.GetEnvironmentName(beatmapKey.gameplayType, beatmapKey.characteristic, beatmapKey.difficulty);
             // Kind of ugly way to get the EnvironmentsListModel but it's either that or changing both patches.
             var customLevelLoader = (CustomLevelLoader)VideoLoader.BeatmapLevelsModel._customLevelLoader;
             var mapEnvironmentInfoSo =

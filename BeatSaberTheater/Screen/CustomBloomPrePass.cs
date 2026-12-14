@@ -4,6 +4,7 @@ using System.Linq;
 using BeatSaberTheater.Util;
 using BS_Utils.Utilities;
 using UnityEngine;
+using UnityEngine.Rendering;
 using Zenject;
 
 namespace BeatSaberTheater.Screen;
@@ -118,6 +119,11 @@ public class CustomBloomPrePass : MonoBehaviour
         //intentionally empty
     }
 
+    private void OnBeginCameraRendering(ScriptableRenderContext context, Camera camera)
+    {
+        OnCameraPreRender(camera);
+    }
+
     public void OnCameraPreRender(Camera camera)
     {
         if (camera == null || _kawaseBlurRenderer == null) return;
@@ -168,7 +174,7 @@ public class CustomBloomPrePass : MonoBehaviour
         var sRGBWrite = GL.sRGBWrite;
         GL.sRGBWrite = false;
 
-        bloomPrePassRenderer!.GetCameraParams(camera, out var projectionMatrix, out _, out var stereoCameraEyeOffset);
+        BloomPrePassRendererSO.GetCameraParams(camera, out var projectionMatrix, out _, out var stereoCameraEyeOffset);
 
         //The next few lines are taken from bloomPrePassRenderer.RenderAndSetData()
         var textureToScreenRatio = new Vector2
@@ -211,12 +217,18 @@ public class CustomBloomPrePass : MonoBehaviour
         RenderTexture.ReleaseTemporary(temporary);
         RenderTexture.ReleaseTemporary(blur2);
 
-        BloomPrePassRendererSO.SetDataToShaders(stereoCameraEyeOffset, textureToScreenRatio,
-            bloomPrePassRenderData.bloomPrePassRenderTexture, bloomPrePassRenderData.toneMapping);
+        // 1.46: the render texture is bound by the render graph pass, so set it globally ourselves
+        Shader.SetGlobalTexture(BloomPrePassRendererSO.bloomPrePassTextureID,
+            bloomPrePassRenderData.bloomPrePassRenderTexture);
+        var cmd = new CommandBuffer();
+        BloomPrePassRendererSO.SetDataToShaders(cmd, stereoCameraEyeOffset, textureToScreenRatio,
+            bloomPrePassRenderData.toneMapping);
+        Graphics.ExecuteCommandBuffer(cmd);
+        cmd.Release();
         GL.sRGBWrite = sRGBWrite;
     }
 
-    public void OnMenuSceneLoaded(ScenesTransitionSetupDataSO? scenesTransitionSetupDataSo)
+    public void OnMenuSceneLoaded(ScenesTransitionSetupData? scenesTransitionSetupDataSo)
     {
         _kawaseBlurRenderer = Resources.FindObjectsOfTypeAll<KawaseBlurRendererSO>().FirstOrDefault();
         if (_kawaseBlurRenderer == null)
@@ -229,12 +241,14 @@ public class CustomBloomPrePass : MonoBehaviour
 
     public void OnEnable()
     {
+        RenderPipelineManager.beginCameraRendering += OnBeginCameraRendering;
         Camera.onPreRender =
             (Camera.CameraCallback)Delegate.Combine(Camera.onPreRender, new Camera.CameraCallback(OnCameraPreRender));
     }
 
     public void OnDisable()
     {
+        RenderPipelineManager.beginCameraRendering -= OnBeginCameraRendering;
         Camera.onPreRender =
             (Camera.CameraCallback)Delegate.Remove(Camera.onPreRender, new Camera.CameraCallback(OnCameraPreRender))!;
     }

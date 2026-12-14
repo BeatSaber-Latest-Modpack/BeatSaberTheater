@@ -206,7 +206,7 @@ public class CustomVideoPlayer : MonoBehaviour
 
     #endregion
 
-    private void CreateScreenAndPlayer(ScenesTransitionSetupDataSO? scenesTransition)
+    private void CreateScreenAndPlayer(ScenesTransitionSetupData? scenesTransition)
     {
     }
 

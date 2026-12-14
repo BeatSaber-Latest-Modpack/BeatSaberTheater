@@ -92,7 +92,7 @@ internal class Plugin
         _harmonyPatchController?.PatchAll();
     }
 
-    private static void OnMenuSceneLoadedFresh(ScenesTransitionSetupDataSO scenesTransition)
+    private static void OnMenuSceneLoadedFresh(ScenesTransitionSetupData scenesTransition)
     {
         // PlaybackController.Create();
 

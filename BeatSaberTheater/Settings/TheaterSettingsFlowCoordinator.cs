@@ -5,18 +5,18 @@ namespace BeatSaberTheater.Settings;
 
 public class TheaterSettingsFlowCoordinator : FlowCoordinator
 {
-    private readonly TheaterSettingsViewController
-        _viewController = BeatSaberUI.CreateViewController<TheaterSettingsViewController>();
+    private TheaterSettingsViewController? _viewController;
 
     protected override void DidActivate(bool firstActivation, bool addedToHierarchy, bool screenSystemEnabling)
     {
         if (firstActivation)
         {
+            _viewController = BeatSaberUI.CreateViewController<TheaterSettingsViewController>();
             SetTitle("Theater Settings");
             showBackButton = true;
         }
 
-        if (addedToHierarchy) ProvideInitialViewControllers(_viewController);
+        if (addedToHierarchy) ProvideInitialViewControllers(_viewController!);
     }
 
     protected override void BackButtonWasPressed(ViewController viewController)

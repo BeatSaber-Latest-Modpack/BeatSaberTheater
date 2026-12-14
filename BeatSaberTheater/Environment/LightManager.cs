@@ -134,7 +134,7 @@ public class LightManager : MonoBehaviour
         _light.intensity = DIRECTIONAL_LIGHT_INTENSITY_MENU;
     }
 
-    private void OnMenuSceneLoadedFresh(ScenesTransitionSetupDataSO scenesTransitionSetupDataSo)
+    private void OnMenuSceneLoadedFresh(ScenesTransitionSetupData scenesTransitionSetupDataSo)
     {
         try
         {
