@@ -388,7 +388,7 @@ internal class DownloadService : YoutubeDLServiceBase
                                        " --no-mtime" + //Video last modified will be when it was downloaded, not when it was uploaded to youtube
                                        " --socket-timeout 10" + //Retry if no response in 10 seconds Note: Not if download takes more than 10 seconds but if the time between any 2 messages from the server is 10 seconds
                                        $" --js-runtimes deno:\"{_ytDlpUpdateService.DenoDlpPath}\"" +
-                                       $" --ffmpeg-location \"{TheaterFileHelpers.TheaterLibsPath}\""; // Explicitly point yt-dlp to our ffmpeg so format merging doesn't rely on it being found automatically
+                                       $" --ffmpeg-location \"{TheaterFileHelpers.FfmpegPath}\""; // Explicitly point yt-dlp to our ffmpeg so format merging doesn't rely on it being found automatically
 
         switch (format)
         {
@@ -397,11 +397,11 @@ internal class DownloadService : YoutubeDLServiceBase
                 video.DownloadedFormats[VideoFormats.Format.Vp9] = outputPath;
                 break;
             case VideoFormats.Format.Vp9:
-                downloadProcessArguments += $" --exec \"{Path.Combine(TheaterFileHelpers.TheaterLibsPath, "ffmpeg.exe")} -y -i %(filepath,_filename|)q -progress pipe:1 -c:v libvpx-vp9 -crf 10 -b:v 4M -quality realtime -cpu-used 8 -row-mt 1 -c:a aac \\\"{finalFileName}\\\"\"";
+                downloadProcessArguments += $" --exec \"\\\"{TheaterFileHelpers.FfmpegPath}\\\" -y -i %(filepath,_filename|)q -progress pipe:1 -c:v libvpx-vp9 -crf 10 -b:v 4M -quality realtime -cpu-used 8 -row-mt 1 -c:a aac \\\"{finalFileName}\\\"\"";
                 video.DownloadedFormats[VideoFormats.Format.Vp9] = Path.Combine(folder, finalFileName);
                 break;
             case VideoFormats.Format.Webm:
-                downloadProcessArguments += $" --exec \"{Path.Combine(TheaterFileHelpers.TheaterLibsPath, "ffmpeg.exe")} -i %(filepath,_filename|)q -progress pipe:1 -c:v libvpx -crf 10 -b:v 4M -quality realtime -cpu-used 8 -c:a libvorbis \\\"{finalFileName}\\\"\"";
+                downloadProcessArguments += $" --exec \"\\\"{TheaterFileHelpers.FfmpegPath}\\\" -i %(filepath,_filename|)q -progress pipe:1 -c:v libvpx -crf 10 -b:v 4M -quality realtime -cpu-used 8 -c:a libvorbis \\\"{finalFileName}\\\"\"";
                 video.DownloadedFormats[VideoFormats.Format.Webm] = Path.Combine(folder, finalFileName);
                 break;
             case VideoFormats.Format.Mp4:

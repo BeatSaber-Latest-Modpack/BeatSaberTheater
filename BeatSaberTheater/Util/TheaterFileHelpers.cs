@@ -135,6 +135,9 @@ public static class TheaterFileHelpers
 
     public static string TheaterLibsPath => Path.Combine(UnityGame.LibraryPath, "Theater");
 
+    // FFmpeg is a dependency of the plugin, so it's always the one in Libs
+    public static string FfmpegPath => Path.Combine(UnityGame.LibraryPath, "ffmpeg.exe");
+
     // Reflection-based so one build works against both BS 1.40.8 (sceneInfo.sceneName) and 1.44.1+ (environmentSceneName).
     public static string GetEnvironmentSceneName(object environmentInfo)
     {

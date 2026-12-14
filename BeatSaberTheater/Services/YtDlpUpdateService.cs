@@ -7,7 +7,6 @@ using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 using BeatSaberTheater.Util;
-using IPA.Utilities;
 using Newtonsoft.Json.Linq;
 using UnityEngine.Networking;
 using Zenject;
@@ -206,36 +205,16 @@ public class YtDlpUpdateService : IInitializable
         }
     }
 
-    private void EnsureFfmpegPresent()
+    private void CheckFfmpeg()
     {
-        var theaterFfmpegPath = Path.Combine(TheaterFileHelpers.TheaterLibsPath, "ffmpeg.exe");
-        if (File.Exists(theaterFfmpegPath))
+        if (!File.Exists(TheaterFileHelpers.FfmpegPath))
         {
-            if (IsFfmpegWorking(theaterFfmpegPath)) return;
-
-            _loggingService.Warn("ffmpeg.exe in the Theater library path is present but not working. Removing it and attempting to restore it from the base library path");
-            File.Delete(theaterFfmpegPath);
-        }
-
-        var baseFfmpegPath = Path.Combine(UnityGame.LibraryPath, "ffmpeg.exe");
-        if (!File.Exists(baseFfmpegPath))
-        {
-            _loggingService.Warn("ffmpeg.exe was not found in the Theater library path or the base library path");
+            _loggingService.Warn($"ffmpeg.exe was not found at '{TheaterFileHelpers.FfmpegPath}'. Downloading videos will not work");
             return;
         }
 
-        if (!Directory.Exists(TheaterFileHelpers.TheaterLibsPath)) Directory.CreateDirectory(TheaterFileHelpers.TheaterLibsPath);
-        File.Copy(baseFfmpegPath, theaterFfmpegPath, true);
-
-        if (!IsFfmpegWorking(theaterFfmpegPath))
-        {
-            _loggingService.Error("ffmpeg.exe was copied from the base library path but is not working. Disabling plugin");
-            File.Delete(theaterFfmpegPath);
-            _config.PluginEnabled = false;
-            return;
-        }
-
-        _loggingService.Info("Copied ffmpeg.exe to Theater directory");
+        if (!IsFfmpegWorking(TheaterFileHelpers.FfmpegPath))
+            _loggingService.Error($"ffmpeg.exe at '{TheaterFileHelpers.FfmpegPath}' is not working. Downloading videos will not work");
     }
 
     public void Initialize()
@@ -248,7 +227,7 @@ public class YtDlpUpdateService : IInitializable
     {
         try
         {
-            EnsureFfmpegPresent();
+            CheckFfmpeg();
             var tasks = new List<Task> { CheckAndDownloadDeno() };
             if (await CheckForUpdate())
             {

@@ -10,7 +10,6 @@ namespace BeatSaberTheater.Services;
 
 internal abstract class YoutubeDLServiceBase : IInitializable
 {
-    private readonly string _ffmpegFilepath = Path.Combine(TheaterFileHelpers.TheaterLibsPath, "ffmpeg.exe");
     protected readonly PluginConfig _config;
 
     private bool? _librariesAvailable;
@@ -29,7 +28,7 @@ internal abstract class YoutubeDLServiceBase : IInitializable
     {
         if (_librariesAvailable != null) return _librariesAvailable.Value;
 
-        _librariesAvailable = File.Exists(_ytDlpUpdateService.YtDlpPath) && File.Exists(_ffmpegFilepath);
+        _librariesAvailable = File.Exists(_ytDlpUpdateService.YtDlpPath) && File.Exists(TheaterFileHelpers.FfmpegPath);
         return _librariesAvailable.Value;
     }
 
