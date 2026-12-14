@@ -655,8 +655,16 @@ public class PlaybackManager : MonoBehaviour
         {
             _lastKnownAudioSourceTime = 0;
             _loggingService.Debug($"Waiting for AudioSource {_activeAudioSource.name} to start playing");
-            yield return new WaitUntil(() => _activeAudioSource.isPlaying);
-            startTime = _activeAudioSource.time;
+            var audioSource = _activeAudioSource;
+            // The audio source can be destroyed while we wait (e.g. leaving the map right away)
+            yield return new WaitUntil(() => audioSource == null || audioSource.isPlaying);
+            if (audioSource == null)
+            {
+                _loggingService.Debug("AudioSource was destroyed before it started playing");
+                yield break;
+            }
+
+            startTime = audioSource.time;
         }
         else
         {
