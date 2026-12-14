@@ -70,7 +70,8 @@ public static class PlaylistSongUtils
             return videoConfig;
         }
 
-        Plugin._log.Error($"No config exists for {playlistSong.Name}:");
+        // Most playlist songs have no video, so this is expected and not an error.
+        Plugin._log.Debug($"No playlist video config for {playlistSong.Name}");
         return null;
     }
 }
